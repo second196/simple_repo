@@ -18,13 +18,13 @@ class ChineseFood(Food):
         super().__init__(name, price)
         self.spicy = spicy  # 是否辣
 
-    def cooK(self):
+    def cook(self):
         return f"中式烹饪：{self.name}"
 
 
 # 西餐类
 class WesternFood(Food):
-    def __init__(self, name, price, cooked):
+    def __init__(self, name, price, cooked="半熟"):
         super().__init__(name, price)
         self.cooked = cooked  # 熟度
 
@@ -62,13 +62,13 @@ class Restaurant:
 
     # 加菜
     def add_food(self, food):
-        self.order_lst.append(food)
+        self.order_list.append(food)
 
     # 计算总价
     def total_price(self):
         total = 0
         for food in self.order_list:
-            total += food.get_pric()
+            total += food.get_price()
         return total
 
     # 展示订单
