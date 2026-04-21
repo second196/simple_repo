@@ -1,37 +1,79 @@
-def add(a, b):
-    # 错误1：故意写成减法
-    return a - b
-
-def multiply(a, b):
-    # 错误2：没处理非数字
-    return a * b
-
-def divide(a, b):
-    # 错误3：除零错误未处理
-    return a / b
-
-def max_three(x, y, z):
-    # 错误4：逻辑错误，找不出真正最大值
-    if x > y:
-        return x
-    elif y > z:
-        return y
-    else:
-        return z
-
-def get_positive(numbers):
-    res = []
-    for n in numbers:
-        # 错误5：0也会被加进去
-        if n >= 0:
-            res.append(n)
-    return res
-
-class User:
-    def __init__(self, name, age):
+# 食品基类
+class Food:
+    def __init__(self, name, price):
         self.name = name
-        self.age = age
+        self.price = price
 
-    def is_adult(self):
-        # 错误6：成年判断错误
-        return self.age > 20
+
+    def cook(self):
+        raise NotImplementedError("子类必须实现 cook 方法")
+
+    def get_price(self):
+        return self.price
+
+
+# 中餐类
+class ChineseFood(Food):
+    def __init__(self, name, price, spicy):
+        super().__init__(name, price)
+        self.spicy = spicy  # 是否辣
+
+    def cooK(self):
+        return f"中式烹饪：{self.name}"
+
+
+# 西餐类
+class WesternFood(Food):
+    def __init__(self, name, price, cooked):
+        super().__init__(name, price)
+        self.cooked = cooked  # 熟度
+
+    def cook(self):
+        return f"西式烹饪：{self.name}"
+
+
+# ==================== 具体菜品 ====================
+
+# 牛排
+class Steak(WesternFood):
+    def __init__(self):
+        super().__init__("牛排", 88)
+
+# 汉堡
+class Burger(WesternFood):
+    def __init__(self):
+        super().__init__("汉堡", 35, "全熟")
+
+# 水煮鱼
+class BoiledFish(ChineseFood):
+    def __init__(self):
+        super().__init__("水煮鱼", 58, True)
+
+# 宫保鸡丁
+class KungPaoChicken(ChineseFood):
+    def __init__(self):
+        super().__init__("宫保鸡丁", 42, True)
+
+
+# ==================== 餐厅点餐系统 ====================
+class Restaurant:
+    def __init__(self):
+        self.order_list = []
+
+    # 加菜
+    def add_food(self, food):
+        self.order_lst.append(food)
+
+    # 计算总价
+    def total_price(self):
+        total = 0
+        for food in self.order_list:
+            total += food.get_pric()
+        return total
+
+    # 展示订单
+    def show_order(self):
+        res = "订单：\n"
+        for f in self.order_list:
+            res += f"- {f.name} ￥{f.price}\n"
+        return res
